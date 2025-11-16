@@ -4,77 +4,147 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Multilingual Translator</title>
+
   <style>
+    /* Background gradient */
     body {
-      font-family: Arial, sans-serif;
-      margin: 20px;
-      max-width: 600px;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
     }
+
+    /* Card container */
+    .container {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      border-radius: 16px;
+      padding: 30px;
+      width: 90%;
+      max-width: 650px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+
     textarea {
       width: 100%;
-      height: 120px;
+      height: 130px;
       font-size: 16px;
-      padding: 10px;
-      box-sizing: border-box;
-    }
-    select, button {
-      margin-top: 10px;
-      padding: 10px 15px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    button {
-      background-color: #4CAF50;
-      color: white;
+      padding: 12px;
+      border-radius: 10px;
       border: none;
-      border-radius: 4px;
+      outline: none;
+      resize: none;
+      margin-bottom: 10px;
+      background: rgba(255,255,255,0.8);
+      color: #333;
+      font-weight: 500;
     }
-    button:hover {
-      background-color: #45a049;
-    }
-    #result {
-      margin-top: 20px;
-      padding: 15px;
-      background: #f1f1f1;
-      border-radius: 4px;
-      white-space: pre-wrap;
-      min-height: 60px;
-      font-weight: bold;
-      font-size: 18px;
-    }
+
     label {
       font-weight: bold;
+      color: #fff;
+    }
+
+    select {
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: none;
+      margin-top: 10px;
+      background: rgba(255,255,255,0.9);
+      font-size: 16px;
+      cursor: pointer;
+      color: #333;
+      font-weight: 500;
+      margin-right: 10px;
+    }
+
+    /* Translate Button */
+    button {
+      width: 100%;
+      padding: 14px;
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(90deg, #ff9966, #ff5e62);
+      color: white;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(255, 94, 98, 0.6);
+    }
+
+    /* Output box */
+    #result {
+      margin-top: 20px;
+      background: rgba(255,255,255,0.85);
+      color: #333;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 18px;
+      min-height: 70px;
+      font-weight: 600;
+      box-shadow: inset 0 0 8px rgba(0,0,0,0.1);
+      animation: fadeIn 0.5s;
+      white-space: pre-wrap;
+    }
+
+    /* Smooth fade in animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
+
 <body>
 
-  <h2>Multilingual Translator</h2>
+  <div class="container">
+    <h2>🌍 Multilingual Translator</h2>
 
-  <textarea id="inputText" placeholder="Type text here..."></textarea><br/>
+    <textarea id="inputText" placeholder="Type your text here..."></textarea>
 
-  <label for="srcLang">Source Language:</label>
-  <select id="srcLang">
-    <option value="en">English</option>
-    <option value="te">Telugu</option>
-    <option value="hi">Hindi</option>
-    <option value="fr">French</option>
-    <option value="es">Spanish</option>
-  </select>
+    <label for="srcLang">Source Language:</label>
+    <select id="srcLang">
+      <option value="en">English</option>
+      <option value="te">Telugu</option>
+      <option value="hi">Hindi</option>
+      <option value="fr">French</option>
+      <option value="es">Spanish</option>
+    </select>
 
-  <label for="tgtLang" style="margin-left: 20px;">Target Language:</label>
-  <select id="tgtLang">
-    <option value="te">Telugu</option>
-    <option value="hi">Hindi</option>
-    <option value="fr">French</option>
-    <option value="es">Spanish</option>
-    <option value="en">English</option>
-  </select>
+    <label for="tgtLang">Target Language:</label>
+    <select id="tgtLang">
+      <option value="te">Telugu</option>
+      <option value="hi">Hindi</option>
+      <option value="fr">French</option>
+      <option value="es">Spanish</option>
+      <option value="en">English</option>
+    </select>
 
-  <br/>
-  <button onclick="translateText()">Translate</button>
+    <button onclick="translateText()">Translate 🚀</button>
 
-  <div id="result"></div>
+    <div id="result"></div>
+  </div>
 
   <script>
     async function translateText() {
@@ -92,14 +162,12 @@
         return;
       }
 
-      document.getElementById('result').textContent = "Translating...";
+      document.getElementById('result').textContent = "⏳ Translating...";
 
       try {
         const response = await fetch('/translate', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             text: text,
             src_lang: srcLang,
@@ -112,11 +180,12 @@
         if (response.ok && data.translation) {
           document.getElementById('result').textContent = data.translation;
         } else {
-          document.getElementById('result').textContent = `Error: ${data.error}`;
+          document.getElementById('result').textContent = `❌ Error: ${data.error}`;
         }
 
       } catch (error) {
-        document.getElementById('result').textContent = 'Network error: Could not reach the server.';
+        document.getElementById('result').textContent =
+          '⚠️ Network error: Could not reach the server.';
       }
     }
   </script>
